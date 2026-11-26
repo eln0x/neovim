@@ -71,4 +71,7 @@ set("n", "<C-Down>", "<cmd>call comfortable_motion#flick(100)<cr>", { desc = "Sc
 del("n", "<C-Up>")
 set("n", "<C-Up>", "<cmd>call comfortable_motion#flick(-100)<cr>", { desc = "Scroll Up", silent = true })
 
+-- Scratch repository (<leader>z…, :Yoda)
+require("yoda").setup()
+
 -- vim: ts=4 sts=4 sw=4 et

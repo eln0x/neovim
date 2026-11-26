@@ -263,7 +263,6 @@ return {
                     { type = "text", val = " Workspace ", opts = { hl = "Constant", position = "center" } },
                     dashboard.button("p", "  Find project", "<cmd> lua Snacks.picker.projects() <cr>"),
                     dashboard.button("g", "  Grep text", "<cmd> lua Snacks.picker.grep() <cr>"),
-                    dashboard.button("m", "  Git Files", "<cmd> lua Snacks.picker.git_files() <cr>"),
                     dashboard.button("b", "  Browse Repo", "<cmd> lua Snacks.gitbrowse() <cr>"),
                     dashboard.button("s", "  Restore Session", [[<cmd> lua require("persistence").load() <cr>]]),
                 },
@@ -273,11 +272,12 @@ return {
             local reference = {
                 type = "group",
                 val = {
-                    { type = "text", val = " Reference ", opts = { hl = "Constant", position = "center" } },
-                    dashboard.button("a", "  Apis",  "<cmd> lua require('yoda').apis() <cr>" ),
-                    dashboard.button("t", "󰨞  Todos", "<cmd> lua require('yoda').todos() <cr>" ),
-                    dashboard.button("r", "󰎔  Runs",  "<cmd> lua require('yoda').runs() <cr>" ),
-                    dashboard.button("n", "󰂺  Notes", "<cmd> lua require('yoda').notes() <cr>" ),
+                    { type = "text", val = " Scratch ", opts = { hl = "Constant", position = "center" } },
+                    dashboard.button("i", "󰨞  Inbox", "<cmd> lua require('yoda').open('inbox') <cr>"),
+                    dashboard.button("d", "󰃭  Today's log", "<cmd> lua require('yoda').new('daily') <cr>"),
+                    dashboard.button("r", "󰎔  Runbooks", "<cmd> lua require('yoda').open('runbooks') <cr>"),
+                    dashboard.button("o", "󰂓  Labs", "<cmd> lua require('yoda').open('labs') <cr>"),
+                    dashboard.button("a", "  APIs", "<cmd> lua require('yoda').open('http') <cr>"),
                 },
                 position = "center",
             }
