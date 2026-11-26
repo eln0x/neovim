@@ -23,12 +23,11 @@ M.prefix = "<leader>z"
 -- stylua: ignore
 M.sources = {
     { name = "inbox", desc = "Inbox", key = "i", file = "inbox.md" },
-    { name = "daily", desc = "Daily log", dir = "notes/daily", ft = "md", kind = "daily" },
+    { name = "weekly", desc = "Weekly", dir = "notes/weekly", ft = "md", kind = "weekly" },
     { name = "til", desc = "TILs", key = "t", dir = "notes/til", ft = "md", kind = "til", topic = true },
     { name = "runbooks", desc = "Runbooks", key = "r", dir = "notes/runbooks", ft = "md", kind = "runbook" },
     { name = "postmortems", desc = "Postmortems", key = "p", dir = "notes/postmortems", ft = "md",
       kind = "postmortem" },
-    { name = "adr", desc = "ADRs", key = "a", dir = "notes/adr", ft = "md", kind = "adr" },
     { name = "labs", desc = "Labs", key = "l", dir = "labs" },
     { name = "http", desc = "HTTP requests", key = "h", dir = "http", ft = "http" },
     { name = "snippets", desc = "Snippets", key = "s", dir = "snippets" },
@@ -202,8 +201,8 @@ function M.new(name)
         return new_http()
     elseif not src.kind then
         return notify(src.desc .. " are not created from Neovim", vim.log.levels.WARN)
-    elseif src.kind == "daily" then
-        return just({ "new", "daily" }, edit)
+    elseif src.kind == "weekly" then
+        return just({ "new", "weekly" }, edit)
     end
 
     local function ask_title(topic)
@@ -224,21 +223,14 @@ end
 function M.keys()
     local keys = {
         {
-            M.prefix .. "d",
+            M.prefix .. "w",
             function()
-                M.new("daily")
+                M.new("weekly")
             end,
-            desc = "Today's log",
+            desc = "This week's log",
         },
         { M.prefix .. "/", M.grep, desc = "Grep scratch" },
         { M.prefix .. "f", M.files, desc = "Scratch files" },
-        {
-            "<leader>rl",
-            function()
-                M.open("http")
-            end,
-            desc = "List requests",
-        },
     }
     for _, src in ipairs(M.sources) do
         if src.key then

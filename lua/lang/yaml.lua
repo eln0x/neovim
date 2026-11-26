@@ -6,7 +6,7 @@ return {
     -- 🧩 Recommended conditional loading (only when needed)
     recommended = function()
         return LazyVim.extras.wants({
-            ft = { "yaml", "yml" },
+            ft = { "yaml" },
             root = { ".git" },
         })
     end,
@@ -40,7 +40,6 @@ return {
         opts = {
             linters_by_ft = {
                 yaml = { "yamllint" },
-                yml = { "yamllint" },
             },
         },
     },
@@ -51,7 +50,6 @@ return {
         opts = {
             formatters_by_ft = {
                 yaml = { "yamlfmt", "yamlfix" },
-                yml = { "yamlfmt", "yamlfix" },
             },
             formatters = {
                 yamlfmt = {
@@ -74,7 +72,7 @@ return {
             servers = {
                 yamlls = {
                     cmd = { "yaml-language-server", "--stdio" },
-                    filetypes = { "yaml", "yml" },
+                    filetypes = { "yaml" },
                     settings = {
                         redhat = { telemetry = { enabled = false } },
                         yaml = {
@@ -113,7 +111,6 @@ return {
         opts = {
             filetype = {
                 yaml = { glyph = "", hl = "MiniIconsYellow" },
-                yml = { glyph = "", hl = "MiniIconsYellow" },
             },
         },
     },

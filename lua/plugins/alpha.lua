@@ -274,7 +274,7 @@ return {
                 val = {
                     { type = "text", val = " Scratch ", opts = { hl = "Constant", position = "center" } },
                     dashboard.button("i", "󰨞  Inbox", "<cmd> lua require('yoda').open('inbox') <cr>"),
-                    dashboard.button("d", "󰃭  Today's log", "<cmd> lua require('yoda').new('daily') <cr>"),
+                    dashboard.button("w", "󰃭  Weekly", "<cmd> lua require('yoda').new('weekly') <cr>"),
                     dashboard.button("r", "󰎔  Runbooks", "<cmd> lua require('yoda').open('runbooks') <cr>"),
                     dashboard.button("o", "󰂓  Labs", "<cmd> lua require('yoda').open('labs') <cr>"),
                     dashboard.button("a", "  APIs", "<cmd> lua require('yoda').open('http') <cr>"),
