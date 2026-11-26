@@ -35,17 +35,6 @@ return {
             end
         end,
     },
-    -- 🧹 Linting: Code quality checks
-    --{
-    --    "mfussenegger/nvim-lint",
-    --    optional = true,
-    --    opts = {
-    --        linters_by_ft = {
-    --        },
-    --        linters = {
-    --        },
-    --    },
-    --},
     -- ✨ Conform: Formatting
     {
         "stevearc/conform.nvim",

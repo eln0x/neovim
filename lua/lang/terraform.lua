@@ -23,7 +23,7 @@ return {
             local new = {
                 "terraform-ls",     -- language server protocol
                 "terraform",        -- formatter
-                "tflint",           -- linter
+                "tflint",           -- linter (language server)
             }
             for _, tool in ipairs(new) do
                 if not vim.tbl_contains(opts.ensure_installed, tool) then
@@ -31,24 +31,6 @@ return {
                 end
             end
         end,
-    },
-    -- 🧹 Linting: Code quality checks
-    {
-        "mfussenegger/nvim-lint",
-        optional = true,
-        opts = {
-            linters_by_ft = {
-                terraform = { "tflint" },
-                tf = { "tflint" },
-            },
-            linters = {
-                tflint = {
-                    cmd = "tflint",
-                    args = { "--format", "json" },
-                    stdin = false,
-                },
-            },
-        },
     },
     -- ✨ Conform: Formatting
     {
@@ -89,6 +71,8 @@ return {
                         },
                     },
                 },
+                -- tflint language server, picks up .tflint.hcl: no nvim-lint linter for terraform
+                tflint = {},
             },
         },
     },

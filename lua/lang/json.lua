@@ -24,7 +24,6 @@ return {
             local new = {
                 "json-lsp",     -- language server protocol
                 "prettier",     -- formatter
-                "jsonlint",     -- linter
             }
             for _, tool in ipairs(new) do
                 if not vim.tbl_contains(opts.ensure_installed, tool) then
@@ -32,24 +31,6 @@ return {
                 end
             end
         end,
-    },
-    -- 🧹 Linting: Code quality checks
-    {
-        "mfussenegger/nvim-lint",
-        optional = true,
-        opts = {
-            linters_by_ft = {
-                json = { "jsonlint" },
-                jsonc = { "jsonlint" },
-            },
-            linters = {
-                jsonlint = {
-                    cmd = "jsonlint",
-                    args = { "--compact" },
-                    stdin = true,
-                },
-            },
-        },
     },
     -- ✨ Conform: Formatting
     {
@@ -60,12 +41,9 @@ return {
                 json = { "prettier" },
                 jsonc = { "prettier" },
             },
+            -- Force the parser by filetype: prettier cannot infer it from names like composer.lock
             formatters = {
-                prettier = {
-                    command = "prettier",
-                    args = { "--parser", "json" },
-                    stdin = true,
-                },
+                prettier = { options = { ft_parsers = { json = "json", jsonc = "jsonc" } } },
             },
         }
     },
@@ -75,6 +53,7 @@ return {
         optional = true,
         opts = {
             servers = {
+                -- reports syntax and SchemaStore schema errors: no nvim-lint linter for json
                 jsonls = {
                     cmd = { "vscode-json-language-server", "--stdio" },
                     filetypes = { "json", "jsonc" },

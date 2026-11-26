@@ -120,7 +120,6 @@ return {
                 "prettier",
 
                 -- linter
-                "codespell",
                 "typos",
             },
         }

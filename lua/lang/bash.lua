@@ -37,26 +37,6 @@ return {
             end
         end,
     },
-    -- 🧹 Linting: Code quality checks
-    {
-        "mfussenegger/nvim-lint",
-        optional = true,
-        opts = {
-            linters_by_ft = {
-                sh = { "shellcheck" },
-                bash = { "shellcheck" },
-            },
-            -- LazyVim extension to easily override linter options
-            -- or add custom linters.
-            linters = {
-                shellcheck = {
-                    cmd = "shellcheck",
-                    args = { "--format=gcc", "-" },
-                    stdin = true,
-                },
-            },
-        },
-    },
     -- ✨ Conform: Formatting
     {
         "stevearc/conform.nvim",
@@ -81,6 +61,7 @@ return {
         optional = true,
         opts = {
             servers = {
+                -- also runs shellcheck: no nvim-lint linter for sh, or diagnostics show twice
                 bashls = {
                     cmd = { "bash-language-server", "start" },
                     filetypes = { "sh", "bash", "zsh" },

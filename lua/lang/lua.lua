@@ -40,13 +40,6 @@ return {
             linters_by_ft = {
                 lua = { "luacheck" },
             },
-            linters = {
-                luacheck = {
-                    cmd = "luacheck",
-                    args = { "--formatter=plain", "--codes", "--ranges", "-" },
-                    stdin = true,
-                },
-            },
         },
     },
     -- ✨ Conform: Formatting

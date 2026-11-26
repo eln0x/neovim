@@ -42,13 +42,6 @@ return {
                 yaml = { "yamllint" },
                 yml = { "yamllint" },
             },
-            linters = {
-                yamllint = {
-                    cmd = "yamllint",
-                    args = { "--format", "parsable", "-" },
-                    stdin = true,
-                },
-            },
         },
     },
     -- ✨ Conform: Formatting

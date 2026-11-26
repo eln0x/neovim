@@ -28,9 +28,8 @@ return {
         optional = true,
         opts = function(_, opts)
             local new = {
-                "basedpyright",     -- language server protocol
-                "black",            -- formatter
-                "ruff", "mypy",     -- linter
+                "basedpyright",     -- language server protocol and type checker
+                "ruff",             -- linter (language server), fixer and formatter
                 "debugpy",          -- debugger
             }
             for _, tool in ipairs(new) do
@@ -40,45 +39,17 @@ return {
             end
         end,
     },
-    -- 🧹 Linting: Code quality checks
-    {
-        "mfussenegger/nvim-lint",
-        optional = true,
-        opts = {
-            linters_by_ft = {
-                python = { "ruff", "mypy" },
-            },
-            -- LazyVim extension to easily override linter options
-            -- or add custom linters.
-            linters = {
-                ruff = {
-                    cmd = "ruff",
-                    args = { "check", "--quiet", "--stdin-filename", "$FILENAME", "-" },
-                    stdin = true,
-                },
-                mypy = {
-                    cmd = "mypy",
-                    args = { "--show-column-numbers", "--ignore-missing-imports", "--no-color-output" },
-                    stdin = false,
-                },
-            },
-        },
-    },
     -- ✨ Conform: Formatting
     {
         "stevearc/conform.nvim",
         optional = true,
         opts = {
             formatters_by_ft = {
-                python = { "ruff_fix", "black" },
+                -- conform built-ins: run from the project root (pyproject.toml, ruff.toml), and
+                -- ruff_fix uses --exit-zero so unfixable errors do not abort formatting
+                python = { "ruff_fix", "ruff_format" },
             },
-            formatters = {
-                ruff_fix = {
-                    command = "ruff",
-                    args = { "check", "--fix", "--stdin-filename", "$FILENAME", "-" },
-                    stdin = true,
-                },
-            },
+            formatters = {},
         }
     },
     -- 🧠 LSP: Language server configuration
@@ -87,6 +58,7 @@ return {
         optional = true,
         opts = {
             servers = {
+                -- basedpyright (types) and ruff (lint) cover it all: no nvim-lint linter for python
                 basedpyright = {
                     settings = {
                         basedpyright = {

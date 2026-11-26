@@ -14,30 +14,15 @@ return {
         opts = {
             events = { "BufWritePost", "BufReadPost", "InsertLeave" },
             linters_by_ft = {
-                ["_"] = { "codespell" },    -- Fallback: runs on filetypes without a specific linter
                 ["*"] = { "typos" },        -- Global: runs on all filetypes
             },
-            -- LazyVim extension to easily override linter options
-            -- or add custom linters.
-            linters = {},
+            -- Spell checker only on real files: not on the dashboard, pickers or scratch buffers
+            linters = {
+                typos = { condition = function(ctx) return ctx.filename ~= "" and vim.bo.buftype == "" end },
+            },
         },
-        config = function(_, opts)
-            local lint = require("lint")
-            lint.linters_by_ft = opts.linters_by_ft
-
-            for name, linter in pairs(opts.linters or {}) do
-                lint.linters[name] = linter
-            end
-
-            vim.api.nvim_create_autocmd(opts.events, {
-                callback = function()
-                    if vim.bo.filetype == "alpha" then
-                        return
-                    end
-                    lint.try_lint()
-                end,
-            })
-        end,
+        -- No config: LazyVim's merges these overrides into nvim-lint's built-in linters (keeping their
+        -- parsers), debounces linting and handles the "*" and "_" filetypes and `condition`.
     },
 
     -- INFO: LazyVim extra --
