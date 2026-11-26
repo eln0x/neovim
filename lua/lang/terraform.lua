@@ -59,7 +59,7 @@ return {
             servers = {
                 terraformls = {
                     cmd = { "terraform-ls", "serve" },
-                    filetypes = { "terraform", "tf", "tfvars" },
+                    filetypes = { "terraform", "tf", "terraform-vars" },
                     root_dir = function(fname)
                         return require("lspconfig.util").root_pattern(".terraform", ".git")(fname)
                             or vim.fs.dirname(fname)
